@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DYNASHE | Register</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/modern.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#3B82F6',       /* Modern Blue */
+            'primary-dark': '#1E40AF',
+            'primary-light': '#DBEAFE',
+            'secondary': '#F59E0B',     /* Warm Amber */
+            'secondary-dark': '#B45309',
+            'secondary-light': '#FEF3C7',
+            'navy': '#0F172A',          /* Refined Navy */
+            'navy-light': '#1E293B',
+            'accent': '#8B5CF6',        /* Purple Accent */
+            'bg-light': '#F8FAFC',
+          },
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-navy min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
+  <!-- Background Blobs -->
+  <div class="absolute top-1/4 -right-20 w-96 h-96 bg-primary/20 rounded-full blur-[120px] animate-pulse"></div>
+  <div class="absolute bottom-1/4 -left-20 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] animate-pulse delay-700"></div>
+
+  <div class="max-w-md w-full animate-slide-in">
+    <div class="glass-dark border border-white/10 rounded-[2.5rem] p-10 md:p-12 shadow-2xl relative overflow-hidden">
+      <!-- Logo & Header -->
+      <div class="flex flex-col items-center mb-10 text-center space-y-4">
+        <div class="relative group cursor-pointer inline-block">
+          <div class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-full blur opacity-40 group-hover:opacity-100 transition duration-1000"></div>
+          <img src="assets/dynashe-logo.jpeg" alt="Logo" class="relative h-16 w-16 rounded-full border-2 border-white/20 object-cover"/>
+        </div>
+        <div>
+          <h1 class="text-3xl font-black text-white tracking-tighter uppercase leading-none">Create Account</h1>
+          <p class="text-sm font-bold text-primary uppercase tracking-[0.2em] mt-2">Join Dynashe today</p>
+        </div>
+        <!-- Dark Mode Toggle -->
+        <button id="darkModeToggle" class="absolute top-6 right-6 p-3 text-white/60 hover:text-white hover:bg-white/10 rounded-xl transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40" type="button" aria-label="Toggle dark mode">
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-5 h-5 hidden dark:block text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14.283 12a2.283 2.283 0 11-4.566 0 2.283 2.283 0 014.566 0z"></path></svg>
+        </button>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="registrationForm" class="space-y-4">
+        <!-- Role Selector -->
+        <div class="flex bg-white/5 border border-white/10 p-1 rounded-xl mb-4">
+          <label class="flex-1 cursor-pointer">
+            <input type="radio" name="role" value="student" class="peer sr-only" checked />
+            <div class="text-center py-2 text-[10px] font-black uppercase tracking-widest text-gray-400 peer-checked:bg-primary peer-checked:text-navy rounded-lg transition-all">Student</div>
+          </label>
+          <label class="flex-1 cursor-pointer">
+            <input type="radio" name="role" value="instructor" class="peer sr-only" />
+            <div class="text-center py-2 text-[10px] font-black uppercase tracking-widest text-gray-400 peer-checked:bg-primary peer-checked:text-navy rounded-lg transition-all">Instructor</div>
+          </label>
+          <label class="flex-1 cursor-pointer">
+            <input type="radio" name="role" value="admin" class="peer sr-only" />
+            <div class="text-center py-2 text-[10px] font-black uppercase tracking-widest text-gray-400 peer-checked:bg-primary peer-checked:text-navy rounded-lg transition-all">Admin</div>
+          </label>
+        </div>
+        <div class="space-y-1">
+          <label for="fullname" class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-4">Full Name</label>
+          <input
+            id="fullname"
+            type="text"
+            required
+            placeholder="John Doe"
+            class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-2xl text-white placeholder-white/20 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all text-sm"
+          />
+        </div>
+        <div class="space-y-1">
+          <label for="email" class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-4">Email Address</label>
+          <input
+            id="email"
+            type="email"
+            required
+            placeholder="name@company.com"
+            class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-2xl text-white placeholder-white/20 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all text-sm"
+          />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label for="password" class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-4">Password</label>
+            <input
+              id="password"
+              type="password"
+              required
+              minlength="8"
+              title="Password must be at least 8 characters"
+              placeholder="••••••••"
+              class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-2xl text-white placeholder-white/20 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all text-sm"
+            />
+          </div>
+          <div class="space-y-1">
+            <label for="confirmPassword" class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-4">Confirm</label>
+            <input
+              id="confirmPassword"
+              type="password"
+              required
+              minlength="8"
+              title="Password must be at least 8 characters"
+              placeholder="••••••••"
+              class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-2xl text-white placeholder-white/20 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all text-sm"
+            />
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-5 bg-primary text-navy rounded-2xl font-black text-lg hover:bg-secondary transition-all duration-300 shadow-[0_0_30px_rgba(37,201,252,0.2)] hover:shadow-secondary/40 flex items-center justify-center space-x-2 mt-4"
+        >
+          <span>Sign Up</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="relative my-8 text-center">
+        <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-white/5"></div></div>
+        <span class="relative bg-navy px-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">or register with</span>
+      </div>
+
+      <!-- Social -->
+      <button id="btnGoogle" class="w-full py-4 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center space-x-3 hover:bg-white/10 transition-all group">
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="h-5 w-5" alt="Google"/>
+        <span class="text-sm font-bold text-white group-hover:text-primary transition-colors">Google Account</span>
+      </button>
+
+      <p class="mt-8 text-center text-sm font-medium text-gray-400">
+        Already have an account? 
+        <a href="login.html" class="text-primary font-black hover:text-white transition-colors">Sign in</a>
+      </p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/Register.ts"></script>
+
+  <script>
+    // Dark mode toggle functionality
+    document.addEventListener('DOMContentLoaded', () => {
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      const html = document.documentElement;
+
+      // Load saved theme preference
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        html.classList.add('dark');
+        darkModeToggle.innerHTML = `
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+        `;
+      } else {
+        darkModeToggle.innerHTML = `
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          </svg>
+        `;
+      }
+
+      // Toggle dark mode
+      darkModeToggle.addEventListener('click', () => {
+        html.classList.toggle('dark');
+        const isDark = html.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+
+        // Update icon
+        if (isDark) {
+          darkModeToggle.innerHTML = `
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+          `;
+        } else {
+          darkModeToggle.innerHTML = `
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+          `;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

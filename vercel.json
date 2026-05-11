@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "buildCommand": "tsc",
+  "outputDirectory": ".",
+  "routes": [
+    {
+      "src": "/",
+      "status": 302,
+      "headers": { "Location": "/login.html" }
+    },
+    {
+      "src": "/(.*)",
+      "headers": {
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "dest": "/$1"
+    }
+  ]
+}

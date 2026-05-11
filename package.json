@@ -1,0 +1,24 @@
+{
+  "name": "dynashe-elearning",
+  "version": "1.0.0",
+  "description": "DYNASHE E-LEARNING Platform - Engineered for Performance",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["elearning", "tailwind", "typescript"],
+  "author": "DYNASHE",
+  "license": "ISC",
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^6.0.0",
+    "@types/node": "^22.0.0"
+  },
+  "dependencies": {
+    "notyf": "^3.10.0"
+  }
+}

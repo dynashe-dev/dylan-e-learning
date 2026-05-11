@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DYNASHE Elearning Platform - Engineered for Performance</title>
+  <meta name="description"
+    content="Master practical, industry-oriented tech skills with DYNASHE Elearning Platform. Engineered for Performance. Empowering Africa, one learner at a time.">
+  <link rel="icon" href="assets/dynashe-logo.jpeg" />
+  <!-- External Styles -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/modern.css">
+  <!-- Tailwind Config: 2026 Modern Color Palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3B82F6',        /* Modern Blue */
+            'primary-dark': '#1E40AF',
+            'primary-light': '#DBEAFE',
+            secondary: '#F59E0B',      /* Warm Amber */
+            'secondary-dark': '#B45309',
+            'secondary-light': '#FEF3C7',
+            accent: '#8B5CF6',         /* Purple Accent */
+            navy: '#0F172A',           /* Refined Navy */
+            'navy-light': '#1E293B',
+            'slate-50': '#F8FAFC',
+            'slate-100': '#F1F5F9',
+            'slate-200': '#E2E8F0',
+            'slate-300': '#CBD5E1',
+            'slate-400': '#94A3B8',
+            'slate-500': '#64748B',
+            'slate-600': '#475569',
+            'slate-700': '#334155',
+            'slate-900': '#0F172A',
+            'bg-light': '#F8FAFC',
+            success: '#10B981',
+            warning: '#F59E0B',
+            error: '#EF4444',
+            info: '#3B82F6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+          },
+          transitionTimingFunction: {
+            'smooth': 'cubic-bezier(0.4, 0, 0.2, 1)',
+            'spring': 'cubic-bezier(0.175, 0.885, 0.32, 1.275)'
+          },
+          boxShadow: {
+            'sm': '0 2px 4px rgba(0, 0, 0, 0.02)',
+            'md': '0 4px 12px rgba(0, 0, 0, 0.04)',
+            'lg': '0 12px 24px rgba(0, 0, 0, 0.04)',
+            'xl': '0 24px 48px rgba(0, 0, 0, 0.05)',
+            '2xl': '0 32px 64px rgba(0, 0, 0, 0.06)',
+            'glass': '0 4px 30px rgba(0, 0, 0, 0.05)',
+            'glass-dark': '0 8px 32px 0 rgba(0, 0, 0, 0.3)'
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'float-delayed': 'float 6s ease-in-out 3s infinite',
+            'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'gradient': 'gradient 8s ease infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-15px)' },
+            },
+            gradient: {
+              '0%, 100%': { backgroundPosition: '0% 50%' },
+              '50%': { backgroundPosition: '100% 50%' },
+            }
+          },
+          backgroundSize: {
+            '300%': '300%',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body
+  class="bg-bg-light min-h-screen flex flex-col selection:bg-primary/20 selection:text-navy text-slate-700 font-sans antialiased overflow-x-hidden">
+
+  <!-- Navbar -->
+  <nav id="main-nav"
+    class="fixed top-0 w-full z-50 py-5 px-6 md:px-12 flex justify-between items-center transition-all duration-500 bg-transparent">
+    <a href="index.html"
+      class="flex items-center space-x-3 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-2xl p-1"
+      aria-label="Homepage">
+      <div class="relative">
+        <div
+          class="absolute -inset-1 bg-gradient-to-r from-primary to-accent rounded-full blur opacity-40 group-hover:opacity-100 transition duration-500">
+        </div>
+        <img src="assets/dynashe-logo.jpeg" alt="Dynashe Logo"
+          class="relative h-10 w-10 md:h-12 md:w-12 rounded-full border-2 border-white/60 object-cover shadow-md transition-transform duration-500 group-hover:scale-105" />
+      </div>
+      <div class="flex flex-col select-none">
+        <span
+          class="text-xl md:text-2xl font-black text-navy tracking-tighter uppercase leading-none transition-colors group-hover:text-primary">DYNASHE</span>
+        <span
+          class="text-[10px] md:text-sm font-semibold text-primary uppercase tracking-[0.2em] leading-none mt-1">Elearning</span>
+      </div>
+    </a>
+
+    <div
+      class="hidden lg:flex items-center space-x-8 bg-white/60 backdrop-blur-xl border border-white/40 shadow-glass px-8 py-3 rounded-full"
+      id="navbar-links">
+      <a href="#features" class="text-sm font-semibold text-slate-700 hover:text-primary transition-colors">Features</a>
+      <a href="#courses" class="text-sm font-semibold text-slate-700 hover:text-primary transition-colors">Courses</a>
+      <a href="#about" class="text-sm font-semibold text-slate-700 hover:text-primary transition-colors">About</a>
+    </div>
+
+    <div class="hidden lg:flex items-center space-x-6">
+      <button id="darkModeToggle"
+        class="p-2.5 text-slate-600 hover:bg-slate-100/50 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 bg-white/50 backdrop-blur-md shadow-sm border border-white/40"
+        type="button" aria-label="Toggle dark mode">
+        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+        </svg>
+        <svg class="w-5 h-5 hidden dark:block text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14.283 12a2.283 2.283 0 11-4.566 0 2.283 2.283 0 014.566 0z">
+          </path>
+        </svg>
+      </button>
+      <a href="login.html" class="text-sm font-bold text-navy hover:text-primary transition-colors">Sign In</a>
+      <a href="register.html"
+        class="relative group px-7 py-3 rounded-full bg-navy text-white font-bold text-sm shadow-xl hover:shadow-primary/30 transition-all duration-300 transform hover:-translate-y-0.5">
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-primary to-accent rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        </div>
+        <span class="relative">Get Started</span>
+      </a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <div class="lg:hidden flex items-center space-x-4">
+      <button id="darkModeToggleMob"
+        class="text-slate-600 p-2 bg-white/50 backdrop-blur-md rounded-full shadow-sm border border-white/40"
+        type="button" aria-label="Toggle dark mode (Mobile)">
+        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+        </svg>
+        <svg class="w-5 h-5 hidden dark:block text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14.283 12a2.283 2.283 0 11-4.566 0 2.283 2.283 0 014.566 0z">
+          </path>
+        </svg>
+      </button>
+      <button class="text-navy p-2 bg-white/50 backdrop-blur-md rounded-xl shadow-sm border border-white/40"
+        id="mobileMenuBtn" type="button" aria-label="Open mobile menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+      (function () {
+        function handleDarkMode(toggleNodes) {
+          toggleNodes.forEach(t => {
+            if (t) {
+              t.addEventListener('click', () => {
+                const dark = document.documentElement.classList.toggle('dark');
+                localStorage.setItem('darkMode', dark);
+              });
+            }
+          });
+        }
+
+        if (localStorage.getItem('darkMode') === 'true') {
+          document.documentElement.classList.add('dark');
+        }
+        handleDarkMode([
+          document.getElementById('darkModeToggle'),
+          document.getElementById('darkModeToggleMob'),
+        ]);
+
+        function handleNavbarScroll() {
+          const nav = document.getElementById('main-nav');
+          if (!nav) return;
+          if (window.scrollY > 50) {
+            nav.classList.add('bg-white/80', 'backdrop-blur-2xl', 'shadow-sm', 'border-b', 'border-slate-200/50', 'py-3');
+            nav.classList.remove('py-5', 'bg-transparent');
+          } else {
+            nav.classList.add('py-5', 'bg-transparent');
+            nav.classList.remove('bg-white/80', 'backdrop-blur-2xl', 'shadow-sm', 'border-b', 'border-slate-200/50', 'py-3');
+          }
+        }
+        window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+        handleNavbarScroll();
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        if (mobileMenuBtn) {
+          mobileMenuBtn.addEventListener('click', () => {
+            alert('Mobile menu functionality would open a side drawer here.');
+          });
+        }
+      })();
+  </script>
+
+  <main class="flex-grow pt-32 pb-10">
+    <!-- Hero Section -->
+    <section class="relative min-h-[85vh] flex items-center justify-center px-6 overflow-visible">
+      <!-- Animated Background elements -->
+      <div
+        class="absolute top-1/4 -left-32 w-96 h-96 bg-primary/20 rounded-full blur-[100px] animate-pulse-slow pointer-events-none"
+        aria-hidden="true"></div>
+      <div
+        class="absolute bottom-1/4 -right-32 w-[30rem] h-[30rem] bg-accent/10 rounded-full blur-[120px] animate-pulse-slow pointer-events-none delay-700"
+        aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-16 items-center relative z-10">
+        <!-- Hero Text -->
+        <div class="space-y-10 text-center lg:text-left">
+
+          <div
+            class="inline-flex items-center space-x-3 px-5 py-2.5 rounded-full bg-white/60 backdrop-blur-md border border-white shadow-glass text-xs font-bold text-navy uppercase tracking-widest transform hover:scale-105 transition-transform duration-300">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+            </span>
+            <span>Empowering Africa's Tech Future</span>
+          </div>
+
+          <h1
+            class="text-5xl md:text-7xl lg:text-[5.5rem] font-black text-navy leading-[1.1] tracking-[-0.04em] relative">
+            Master the <br /><span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary bg-300% animate-gradient">Digital</span>
+            Frontier.
+          </h1>
+
+          <p class="text-lg md:text-xl text-slate-600 max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
+            Acquire industry-practical skills with expert guidance and hands-on projects. Level up for high-impact
+            careers in <span class="text-navy font-bold">Software, AI, & Cloud.</span>
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5">
+            <a href="register.html"
+              class="w-full sm:w-auto px-10 py-4 lg:py-5 bg-navy text-white rounded-2xl font-bold text-lg hover:shadow-[0_15px_30px_-10px_rgba(15,23,42,0.5)] hover:-translate-y-1 transition-all duration-300 text-center relative overflow-hidden group">
+              <span
+                class="absolute inset-0 bg-gradient-to-r from-primary to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+              <span class="relative z-10">Start Learning Free</span>
+            </a>
+            <a href="#courses"
+              class="w-full sm:w-auto px-10 py-4 lg:py-5 bg-white/50 backdrop-blur-lg border border-slate-200/60 text-navy rounded-2xl font-bold text-lg hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center shadow-sm">
+              Explore Courses
+            </a>
+          </div>
+
+          <div class="flex items-center justify-center lg:justify-start pt-4">
+            <div class="flex -space-x-4 hover:space-x-0 transition-all duration-500 ease-spring">
+              <img src="https://i.pravatar.cc/100?u=1"
+                class="h-14 w-14 rounded-full border-[3px] border-white shadow-md object-cover" alt="User" />
+              <img src="https://i.pravatar.cc/100?u=2"
+                class="h-14 w-14 rounded-full border-[3px] border-white shadow-md object-cover" alt="User" />
+              <img src="https://i.pravatar.cc/100?u=3"
+                class="h-14 w-14 rounded-full border-[3px] border-white shadow-md object-cover" alt="User" />
+              <div
+                class="h-14 w-14 rounded-full border-[3px] border-white bg-gradient-to-br from-primary to-accent flex items-center justify-center text-xs font-bold text-white shadow-md z-10">
+                25k+</div>
+            </div>
+            <div class="ml-6 flex flex-col items-start hidden sm:flex">
+              <div class="flex text-secondary mb-0.5">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              </div>
+              <span class="text-sm font-semibold text-slate-600">Trusted by over <span
+                  class="text-navy font-bold">25,000+</span> learners</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Graphic -->
+        <div class="relative lg:h-[650px] flex items-center justify-center">
+          <div class="relative group animate-float">
+            <!-- Decorative Behind the image -->
+            <div
+              class="absolute -inset-6 border-[1px] border-white/40 rounded-[3.5rem] bg-white/20 backdrop-blur-sm -z-10 group-hover:rotate-2 transition-transform duration-700 ease-spring shadow-lg">
+            </div>
+
+            <img src="./assets/e-learning.png" alt="Hero Interactive Learning Dashboard"
+              class="relative w-full max-w-[500px] rounded-[3rem] shadow-2xl transform group-hover:-translate-y-2 group-hover:scale-[1.01] transition duration-700 ease-spring" />
+
+            <!-- Floating Card 1 -->
+            <div
+              class="absolute -top-6 -right-10 bg-white/95 backdrop-blur-xl p-5 rounded-[1.5rem] shadow-glass border border-slate-200 max-w-[220px] hidden md:block animate-float-delayed">
+              <div class="flex items-center space-x-3 mb-3">
+                <div class="p-2.5 bg-success/10 rounded-xl">
+                  <svg class="w-5 h-5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Progress</p>
+                  <span class="text-sm font-bold text-navy">Course Complete</span>
+                </div>
+              </div>
+              <div class="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-success w-full rounded-full"></div>
+              </div>
+            </div>
+
+            <!-- Floating Card 2 -->
+            <div
+              class="absolute -bottom-8 -left-12 bg-navy/95 backdrop-blur-xl p-6 rounded-[1.5rem] shadow-[0_20px_40px_rgba(0,0,0,0.3)] border border-white/10 max-w-[260px] hidden md:block animate-float">
+              <div class="flex items-center space-x-4">
+                <div class="p-3.5 bg-primary/20 rounded-2xl">
+                  <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                      d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2 .712V17a1 1 0 001 1z">
+                    </path>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em]">Next Lesson</p>
+                  <p class="text-sm font-bold text-white mt-0.5">Advanced Architecture</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-32 relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-20 space-y-5">
+          <h2 class="text-sm font-black text-primary uppercase tracking-[0.3em]">The Dynashe Advantage</h2>
+          <h3 class="text-4xl md:text-[3rem] font-black text-navy leading-tight">Engineered for your <span
+              class="relative whitespace-nowrap"><span class="relative z-10 italic text-primary">success</span><svg
+                class="absolute w-full h-3 -bottom-1 left-0 text-primary/20" viewBox="0 0 100 10"
+                preserveAspectRatio="none">
+                <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="4" fill="none" />
+              </svg></span></h3>
+        </div>
+        <div id="features-list" class="grid md:grid-cols-3 gap-8">
+          <!-- Features are injected via JS for scalability -->
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const FEATURES = [
+        {
+          icon: `<svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>`,
+          title: "Hyper-Practical Skills",
+          desc: "Forget theory-only learning. Our modules are built around real-world projects that mirror industry complexity.",
+          bg: "bg-primary/10",
+          ring: "ring-primary/20",
+          shadow: "shadow-primary/5"
+        },
+        {
+          icon: `<svg class="w-7 h-7 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>`,
+          title: "Elite Mentorship",
+          desc: "Connect with professionals from tech giants who have walked the path and are ready to guide you.",
+          bg: "bg-secondary/10",
+          ring: "ring-secondary/20",
+          shadow: "shadow-secondary/5"
+        },
+        {
+          icon: `<svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>`,
+          title: "Pan-African Network",
+          desc: "Join a vibrant community of innovators across the continent, building the next generation of African tech.",
+          bg: "bg-accent/10",
+          ring: "ring-accent/20",
+          shadow: "shadow-accent/5"
+        }
+      ];
+      document.addEventListener("DOMContentLoaded", function () {
+        const featuresEl = document.getElementById('features-list');
+        if (featuresEl) {
+          featuresEl.innerHTML = FEATURES.map(feat => `
+          <div class="group p-10 rounded-[2rem] bg-white border border-slate-100 shadow-md ${feat.shadow} hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 ease-spring relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-white to-slate-50 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="relative z-10">
+              <div class="w-16 h-16 ${feat.bg} rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500 ease-spring ring-4 ring-white shadow-sm ${feat.ring}">${feat.icon}</div>
+              <h4 class="text-2xl font-black text-navy mb-4 group-hover:text-primary transition-colors">${feat.title}</h4>
+              <p class="text-slate-600 leading-relaxed font-medium">${feat.desc}</p>
+            </div>
+          </div>
+          `).join('');
+        }
+      });
+    </script>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-32 relative overflow-hidden">
+      <!-- Decorative Background Area -->
+      <div class="absolute inset-0 bg-slate-50 -skew-y-3 transform origin-top-left -z-10 mt-20"></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div class="space-y-4">
+            <h2 class="text-sm font-black text-primary uppercase tracking-[0.3em]">Ready to Start?</h2>
+            <h3 class="text-4xl md:text-[3rem] font-black text-accent tracking-tight leading-tight">Curated <span
+                class="italic text-from-accent to-primary relative">Learning Paths</span></h3>
+          </div>
+          <a href="register.html"
+            class="inline-flex items-center space-x-2 text-navy font-bold hover:text-primary transition-colors group bg-primary px-6 py-3 rounded-full border border-slate-200">
+            <span>View all courses</span>
+            <svg class="w-5 h-5 group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3">
+              </path>
+            </svg>
+          </a>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-10">
+
+          <!-- Card 1 -->
+          <div
+            class="group bg-white rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-[0_30px_60px_-15px_rgba(59,130,246,0.15)] transition-all duration-500 ease-spring border border-slate-100 flex flex-col h-full hover:-translate-y-1">
+            <div class="relative h-60 overflow-hidden">
+              <div
+                class="absolute inset-0 bg-primary/20 mix-blend-overlay z-10 group-hover:opacity-0 transition-opacity duration-700">
+              </div>
+              <img src="./assets/software-dev.jpg" alt="Software"
+                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
+                onerror="this.src='https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800'" />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent z-10 transition-opacity duration-300">
+              </div>
+              <div class="absolute top-6 right-6 z-20">
+                <span
+                  class="px-4 py-1.5 bg-white/95 backdrop-blur-md text-navy text-xs font-black rounded-full border border-slate-200 shadow-md flex items-center space-x-1"><svg
+                    class="w-3.5 h-3.5 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg> <span>Top Rated</span></span>
+              </div>
+              <div class="absolute bottom-6 left-6 z-20">
+                <span
+                  class="px-3 py-1 bg-primary text-white text-[10px] font-bold uppercase tracking-wider rounded-full shadow-md">Development</span>
+              </div>
+            </div>
+            <div class="p-8 pb-10 flex-grow flex flex-col">
+              <h4 class="text-2xl font-black text-navy mb-3">Software Engineering</h4>
+              <p class="text-slate-600 font-medium mb-6">Master modern web architectures, clean code principles, and
+                scalable system design.</p>
+              <div class="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="text-2xl font-black text-navy">$100.00</span>
+                  <span class="block text-slate-500 text-xs font-semibold">Limited Offer</span>
+                </div>
+                <a href="register.html"
+                  class="px-7 py-3 bg-navy text-white text-sm font-bold rounded-2xl hover:bg-primary transition-colors hover:shadow-lg hover:shadow-primary/30">Enroll
+                  Now</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            class="group bg-white rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-[0_30px_60px_-15px_rgba(245,158,11,0.15)] transition-all duration-500 ease-spring border border-slate-100 flex flex-col h-full hover:-translate-y-1">
+            <div class="relative h-60 overflow-hidden">
+              <img src="./assets/data-science.jpg" alt="Data"
+                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
+                onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800'" />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent z-10 transition-opacity duration-300">
+              </div>
+              <div class="absolute bottom-6 left-6 z-20">
+                <span
+                  class="px-3 py-1 bg-secondary text-navy text-[10px] font-bold uppercase tracking-wider rounded-full shadow-md">AI
+                  & Data</span>
+              </div>
+            </div>
+            <div class="p-8 pb-10 flex-grow flex flex-col">
+              <h4 class="text-2xl font-black text-navy mb-3">Data Science & AI</h4>
+              <p class="text-slate-600 font-medium mb-6">Leverage data to build intelligent systems, train neural
+                networks, and create predictive models.</p>
+              <div class="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="text-2xl font-black text-navy">$100.00</span>
+                  <span class="block text-slate-500 text-xs font-semibold">Cancel anytime</span>
+                </div>
+                <a href="register.html"
+                  class="px-7 py-3 bg-navy text-white text-sm font-bold rounded-2xl hover:bg-secondary hover:text-navy transition-colors hover:shadow-lg hover:shadow-secondary/30">Enroll
+                  Now</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            class="group bg-white rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-[0_30px_60px_-15px_rgba(139,92,246,0.15)] transition-all duration-500 ease-spring border border-slate-100 flex flex-col h-full hover:-translate-y-1">
+            <div class="relative h-60 overflow-hidden">
+              <img src="./assets/cybersecurity.jpg" alt="Cyber"
+                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
+                onerror="this.src='https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800'" />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent z-10 transition-opacity duration-300">
+              </div>
+              <div class="absolute bottom-6 left-6 z-20">
+                <span
+                  class="px-3 py-1 bg-accent text-white text-[10px] font-bold uppercase tracking-wider rounded-full shadow-md">Security</span>
+              </div>
+            </div>
+            <div class="p-8 pb-10 flex-grow flex flex-col">
+              <h4 class="text-2xl font-black text-navy mb-3">Cybersecurity Elite</h4>
+              <p class="text-slate-600 font-medium mb-6">Protect critical assets, perform ethical hacking, and navigate
+                the modern threat landscape.</p>
+              <div class="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="text-[1.1rem] leading-tight font-black text-navy block">Scholarship</span>
+                  <span class="block text-slate-500 text-xs font-semibold">Available</span>
+                </div>
+                <a href="register.html"
+                  class="px-7 py-3 bg-navy text-white text-sm font-bold rounded-2xl hover:bg-accent transition-colors hover:shadow-lg hover:shadow-accent/30">Enroll
+                  Now</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-32 relative">
+      <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+        <!-- Giant Quote decorative -->
+        <div
+          class="absolute top-0 left-1/2 -translate-x-1/2 text-[15rem] font-serif text-slate-100/60 leading-none -z-10 select-none pointer-events-none"
+          aria-hidden="true">"</div>
+
+        <div class="inline-flex p-4 bg-primary/10 rounded-2xl mb-12 ring-1 ring-primary/20">
+          <svg class="w-10 h-10 text-primary" fill="currentColor" viewBox="0 0 20 20">
+            <path
+              d="M14.017 21L14.017 18C14.017 16.8954 14.9125 16 16.0171 16L19.0171 16V10H13.0171V4L19.0171 4V1H13.0171C11.3602 1 10.0171 2.34315 10.0171 4V10V16C10.0171 18.7614 12.2557 21 15.0171 21H14.0171ZM4.01709 21L4.01709 18C4.01709 16.8954 4.91253 16 6.01709 16L9.01709 16V10H3.01709V4L9.01709 4V1H3.01709C1.36023 1 0.0170898 2.34315 0.0170898 4V10V16C0.0170898 18.7614 2.25565 21 5.01709 21H4.01709Z">
+            </path>
+          </svg>
+        </div>
+
+        <h3 class="text-3xl md:text-5xl font-black text-navy mb-12 leading-[1.3] relative z-10">
+          "The skills I learnt at DYNASHE got me my <span
+            class="bg-secondary/20 text-navy px-3 rounded-xl inline-block -rotate-1 shadow-sm">first tech job!</span>
+          Their hands-on approach really sets you up for success."
+        </h3>
+
+        <div class="flex flex-col items-center gap-5">
+          <div class="relative">
+            <div class="absolute inset-0 rounded-full blur-[20px] bg-primary/30"></div>
+            <img src="assets/zomac.jpg"
+              class="relative h-24 w-24 rounded-full object-cover shadow-xl border-4 border-white" alt="Allan Chizanga"
+              onerror="this.src='https://i.pravatar.cc/150?u=a042581f4e29026024d'" />
+          </div>
+          <div>
+            <p class="text-xl font-black text-navy">Allan Chizanga</p>
+            <p class="text-[11px] font-bold text-primary uppercase tracking-[0.2em] mt-1">Full Stack Developer</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 px-6 md:px-12 max-w-[90rem] mx-auto">
+      <div
+        class="rounded-[3rem] bg-navy relative overflow-hidden p-12 md:p-24 text-center border border-white/10 shadow-[0_40px_100px_-20px_rgba(15,23,42,0.4)]">
+        <!-- Abstract gradient shapes -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-primary/30 rounded-full blur-[120px] pointer-events-none"
+          aria-hidden="true"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-accent/20 rounded-full blur-[120px] pointer-events-none"
+          aria-hidden="true"></div>
+
+        <div class="relative z-10 space-y-10 max-w-3xl mx-auto">
+          <h2 class="text-4xl md:text-6xl font-black text-white leading-[1.1]">Ready to engineer your <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent italic pr-2">future?</span>
+          </h2>
+          <p class="text-lg text-slate-300 font-medium">
+            Join thousands of students across the continent building the next big thing. Get started with our free
+            curriculum today.
+          </p>
+          <div class="pt-6">
+            <a href="register.html"
+              class="inline-block px-12 py-5 bg-white text-navy rounded-full font-black text-lg hover:scale-105 transition duration-300 shadow-[0_0_40px_rgba(255,255,255,0.3)] hover:shadow-primary/50 focus:scale-105 relative group">
+              <span
+                class="absolute inset-0 bg-gradient-to-r from-primary to-accent rounded-full opacity-0 group-hover:opacity-100 transition duration-300"></span>
+              <span class="relative z-10 group-hover:text-white transition-colors">Get Started For Free</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white pt-24 pb-12 px-6 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto space-y-16">
+      <div class="grid md:grid-cols-4 gap-12">
+        <div class="col-span-1 md:col-span-2 space-y-6">
+          <div class="flex items-center space-x-3 group cursor-pointer inline-flex">
+            <img src="assets/dynashe-logo.jpeg"
+              class="h-12 w-12 rounded-full border border-slate-200 group-hover:border-primary transition-colors"
+              alt="Dynashe Logo" />
+            <span class="text-2xl font-black text-navy group-hover:text-primary transition-colors">DYNASHE</span>
+          </div>
+          <p class="text-slate-600 max-w-sm font-medium leading-relaxed">
+            Bridging the tech talent gap in Africa through practical, high-impact education and expert mentorship.
+          </p>
+        </div>
+        <div class="space-y-6">
+          <h5 class="text-xs font-black text-navy uppercase tracking-widest">Navigation</h5>
+          <ul class="space-y-4 text-sm font-medium text-slate-600">
+            <li><a href="#features" class="hover:text-primary transition-colors">Features</a></li>
+            <li><a href="#courses" class="hover:text-primary transition-colors">Courses</a></li>
+            <li><a href="#about" class="hover:text-primary transition-colors">About</a></li>
+          </ul>
+        </div>
+        <div class="space-y-6">
+          <h5 class="text-xs font-black text-navy uppercase tracking-widest">Connect</h5>
+          <ul class="space-y-4 text-sm font-medium text-slate-600">
+            <li><a href="#" class="hover:text-primary transition-colors">LinkedIn</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">X (Twitter)</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div
+        class="pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+        <p>© 2026 DYNASHE Elearning platform. Engineered for Performance.</p>
+        <div class="flex space-x-8">
+          <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-primary transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="/src/index.ts"></script>
+</body>
+
+</html>

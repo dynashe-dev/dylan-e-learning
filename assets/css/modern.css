@@ -1,0 +1,816 @@
+/* 🎨 Modern Design System for Dynashe eLearning - 2026 Edition
+   Minimalist, refined, and performance-first design tokens
+   Following latest UI/UX trends: Neumorphism, Variable Typography, Micro-interactions
+*/
+
+:root {
+  /* 🎯 Refined Color Palette - 2026 Standards */
+  --primary: #3B82F6;            /* Modern Blue (refined from cyan) */
+  --primary-dark: #1E40AF;
+  --primary-light: #DBEAFE;
+  --secondary: #F59E0B;          /* Warm Amber (refined from gold) */
+  --secondary-dark: #B45309;
+  --secondary-light: #FEF3C7;
+  --accent: #8B5CF6;             /* Purple accent for depth */
+  --navy: #0F172A;               /* Refined navy */
+  --navy-light: #1E293B;
+  
+  /* 🌈 Extended Palette for Modern Components */
+  --slate-50: #F8FAFC;
+  --slate-100: #F1F5F9;
+  --slate-200: #E2E8F0;
+  --slate-300: #CBD5E1;
+  --slate-400: #94A3B8;
+  --slate-500: #64748B;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-900: #0F172A;
+  
+  /* 📦 Background & Surface Colors */
+  --bg-light: #F8FAFC;
+  --bg-dark: #0F172A;
+  --bg-card-light: #FFFFFF;
+  --bg-card-dark: #1E293B;
+  --bg-hover-light: #F1F5F9;
+  --bg-hover-dark: #334155;
+  
+  /* 📝 Text Colors with Refined Hierarchy */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-tertiary: #94A3B8;
+  --text-light: #F8FAFC;
+  --text-muted: #CBD5E1;
+  
+  /* 🎭 Semantic Colors */
+  --success: #10B981;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  --info: #3B82F6;
+  
+  /* ✨ Modern Surface Effects */
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --soft-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --medium-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --large-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  
+  /* ⚡ Performance-First Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* 📐 Spacing Scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+}
+
+/* 🌙 Dark Mode Refinements */
+.dark {
+  --bg-light: #0F172A;
+  --bg-dark: #000000;
+  --bg-card-light: #1E293B;
+  --bg-card-dark: #0F172A;
+  --bg-hover-light: #334155;
+  --bg-hover-dark: #475569;
+  
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-tertiary: #94A3B8;
+  
+  --glass-bg: rgba(15, 23, 42, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --soft-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --medium-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --large-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+}
+
+.dark body {
+  background-color: var(--bg-light);
+  color: var(--text-primary);
+}
+
+/* 🎨 Base Typography - 2026 Standard */
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-light);
+  line-height: 1.5;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+p { color: var(--text-secondary); line-height: 1.6; }
+
+/* 🔤 Typography Utilities */
+.text-prose { font-size: 1rem; color: var(--text-secondary); }
+.text-caption { font-size: 0.875rem; color: var(--text-tertiary); font-weight: 500; }
+.text-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+
+/* 🌙 Dark Mode Color Overrides */
+.dark .bg-white {
+  background-color: var(--bg-card-dark) !important;
+}
+
+.dark .text-navy {
+  color: var(--text-light) !important;
+}
+
+.dark .text-gray-500,
+.dark .text-gray-600 {
+  color: var(--text-secondary) !important;
+}
+
+.dark .border-gray-100, 
+.dark .border-gray-50 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.dark .bg-gray-100 {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ✨ Modern Micro-Animations (Performance-First) */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleBounce {
+  0% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+/* Animation Utility Classes */
+.animate-fade-in { animation: fadeIn var(--transition-base) forwards; }
+.animate-slide-in { animation: slideInUp var(--transition-slow) forwards; }
+.animate-scale { animation: scaleBounce var(--transition-base) cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* Reduce motion respects prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 🎭 Modern Surface Effects - Neumorphism Inspired */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--soft-shadow);
+}
+
+.glass-dark {
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--soft-shadow);
+}
+
+/* 📦 Refined Card Component - 2026 Standard */
+.card, 
+.component-card {
+  background: var(--bg-card-light);
+  border: 1px solid var(--slate-200);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--soft-shadow);
+  transition: all var(--transition-base);
+}
+
+.dark .card,
+.dark .component-card {
+  background: var(--bg-card-dark);
+  border-color: var(--slate-700);
+}
+
+.card:hover,
+.component-card:hover {
+  box-shadow: var(--medium-shadow);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.card-hover {
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--medium-shadow);
+}
+
+/* 🎚️ Modern Scrollbar - Minimal Design */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--slate-300);
+  border-radius: 4px;
+  border: 2px solid var(--bg-light);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--slate-400);
+}
+
+.dark::-webkit-scrollbar-thumb {
+  background: var(--slate-600);
+  border-color: var(--bg-dark);
+}
+
+.dark::-webkit-scrollbar-thumb:hover {
+  background: var(--slate-500);
+}
+
+/* 🔘 Modern Button System - 2026 Standard */
+button, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  user-select: none;
+  font-size: 0.875rem;
+  padding: 0.75rem 1rem;
+}
+
+/* Primary Button */
+.btn-primary,
+button.primary {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+}
+
+.btn-primary:hover,
+button.primary:hover {
+  background: var(--primary-dark);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* Secondary Button */
+.btn-secondary,
+button.secondary {
+  background: var(--slate-100);
+  color: var(--text-primary);
+  border: 1px solid var(--slate-200);
+}
+
+.btn-secondary:hover,
+button.secondary:hover {
+  background: var(--slate-200);
+  border-color: var(--slate-300);
+}
+
+.dark .btn-secondary,
+.dark button.secondary {
+  background: var(--bg-hover-dark);
+  border-color: var(--slate-700);
+}
+
+/* Ghost Button */
+.btn-ghost,
+button.ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--slate-200);
+}
+
+.btn-ghost:hover,
+button.ghost:hover {
+  background: var(--slate-50);
+  color: var(--text-primary);
+}
+
+/* Disabled State */
+button:disabled,
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 💀 Skeleton Loading - Modern Shimmer Effect */
+@keyframes skeleton-shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--slate-200) 0%,
+    var(--slate-100) 50%,
+    var(--slate-200) 100%
+  );
+  background-size: 1000px 100%;
+  animation: skeleton-shimmer 2s infinite;
+  border-radius: 0.5rem;
+}
+
+.dark .skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--slate-700) 0%,
+    var(--slate-600) 50%,
+    var(--slate-700) 100%
+  );
+}
+
+/* 📋 Dropdown Menu - Refined */
+.dropdown-menu {
+  opacity: 0;
+  transform: translateY(6px) scale(0.95);
+  pointer-events: none;
+  transition: all var(--transition-fast) cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--bg-card-light);
+  border: 1px solid var(--slate-200);
+  border-radius: 1rem;
+  box-shadow: var(--large-shadow);
+  z-index: 50;
+}
+
+.dropdown-menu.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.dark .dropdown-menu {
+  background: var(--bg-card-dark);
+  border-color: var(--slate-700);
+}
+
+.dropdown-menu a,
+.dropdown-menu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  color: var(--text-secondary);
+  text-align: left;
+  border: none;
+  background: transparent;
+  border-radius: 0.5rem;
+  transition: all var(--transition-fast);
+  font-size: 0.875rem;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu button:hover {
+  background: var(--bg-hover-light);
+  color: var(--text-primary);
+}
+
+.dark .dropdown-menu a:hover,
+.dark .dropdown-menu button:hover {
+  background: var(--bg-hover-dark);
+}
+
+/* Sidebar Collapse Utilities */
+.sidebar-collapsed {
+  width: 5rem !important;
+}
+
+.sidebar-collapsed .sidebar-text {
+  display: none;
+}
+
+.sidebar-collapsed .sidebar-logo-text {
+  display: none;
+}
+
+.content-expanded {
+  margin-left: 5rem !important;
+}
+
+/* 🔔 Toast Notifications - Modern */
+#toast-container {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 320px;
+  max-width: 450px;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card-light);
+  border: 1px solid var(--slate-200);
+  border-radius: 0.75rem;
+  box-shadow: var(--large-shadow);
+  transform: translateX(450px);
+  transition: transform var(--transition-base) cubic-bezier(0.16, 1, 0.3, 1);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.toast.active {
+  transform: translateX(0);
+}
+
+.toast.success { border-left: 3px solid var(--success); }
+.toast.error { border-left: 3px solid var(--error); }
+.toast.warning { border-left: 3px solid var(--warning); }
+.toast.info { border-left: 3px solid var(--info); }
+
+.dark .toast {
+  background: var(--bg-card-dark);
+  border-color: var(--slate-700);
+}
+
+/* 🪟 Modals - Refined */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: var(--bg-card-light);
+  border: 1px solid var(--slate-200);
+  border-radius: 1.25rem;
+  width: 90%;
+  max-width: 500px;
+  padding: 2rem;
+  box-shadow: var(--large-shadow);
+  transform: scale(0.92) translateY(20px);
+  transition: all var(--transition-base) cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.modal-overlay.active .modal-content {
+  transform: scale(1) translateY(0);
+}
+
+.dark .modal-content {
+  background: var(--bg-card-dark);
+  border-color: var(--slate-700);
+}
+
+/* Admin Nav Links */
+.admin-nav-link {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.admin-nav-link.active {
+  background-color: var(--primary);
+  color: #0a192f;
+  font-weight: 900;
+}
+
+/* Student tab panels */
+.student-panel {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Tab button transition */
+.tab-btn {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Progress bar pulse for enrolled states */
+@keyframes progressGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(37, 201, 252, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(37, 201, 252, 0.7); }
+}
+.progress-bar-active {
+  animation: progressGlow 2s ease-in-out infinite;
+}
+
+/* ============================================================================ */
+/* 🎨 MODERN 2026 COMPONENT STYLING */
+/* ============================================================================ */
+
+/* 📊 Progress Bar - Modern */
+.progress-bar {
+  background: var(--slate-200);
+  border-radius: 999px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.dark .progress-bar {
+  background: var(--slate-700);
+}
+
+.progress-bar-fill {
+  background: var(--primary);
+  height: 100%;
+  border-radius: 999px;
+  transition: width var(--transition-base);
+}
+
+/* 🔗 Navigation Links */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.nav-link:hover {
+  background: var(--bg-hover-light);
+  color: var(--text-primary);
+}
+
+.nav-link.active {
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+}
+
+.dark .nav-link:hover {
+  background: var(--bg-hover-dark);
+}
+
+/* 🏷️ Badge - Modern Styling */
+.badge {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+.badge.success { background: #DCFCE7; color: #166534; }
+.badge.warning { background: var(--secondary-light); color: var(--secondary-dark); }
+.badge.error { background: #FEE2E2; color: #991B1B; }
+
+/* 📝 Form Elements - Modern */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--slate-200);
+  border-radius: 0.75rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  background: var(--bg-card-light);
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  background: var(--bg-card-dark);
+  border-color: var(--slate-700);
+  color: var(--text-light);
+}
+
+/* 🎚️ Tabs - Modern */
+.tab-navigation {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.dark .tab-navigation {
+  border-bottom-color: var(--slate-700);
+}
+
+.tab-button {
+  padding: 0.75rem 1.25rem;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.875rem;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.tab-button.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--primary);
+}
+
+.tab-button:hover:not(.active) {
+  color: var(--text-primary);
+  background: var(--bg-hover-light);
+}
+
+.dark .tab-button:hover:not(.active) {
+  background: var(--bg-hover-dark);
+}
+
+/* 📈 Input Range Styling */
+input[type="range"] {
+  height: 6px;
+  width: 100%;
+  margin: 1rem 0;
+  background: var(--slate-200);
+  border-radius: 999px;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+  transition: all var(--transition-fast);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+  transition: all var(--transition-fast);
+}
+
+/* 🔍 Search Input - Modern */
+.search-input {
+  position: relative;
+}
+
+.search-input svg {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+}
+
+.search-input input {
+  padding-left: 2.75rem;
+}
+
+/* 🌈 Gradient Text - Subtle */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 🎯 Refined Admin Nav Links */
+.admin-nav-link {
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.admin-nav-link:hover {
+  background: var(--bg-hover-light);
+  color: var(--text-primary);
+}
+
+.admin-nav-link.active {
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+}
+
+.dark .admin-nav-link:hover {
+  background: var(--bg-hover-dark);
+}
+
+/* 🎨 Refined Admin Nav Links Dark Mode */
+.dark .admin-nav-link {
+  color: var(--text-secondary);
+}
+
+.dark .admin-nav-link:hover {
+  color: var(--text-primary);
+}
+
+.dark .admin-nav-link.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* ⚡ Performance Optimization: Reduce animations on mobile */
+@media (max-width: 768px) {
+  * {
+    transition-duration: 100ms !important;
+  }
+}
+
+/* 🎨 Responsive Typography */
+@media (max-width: 640px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+}

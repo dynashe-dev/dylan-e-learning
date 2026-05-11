@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Details | Dynashe eLearning</title>
+    <!-- TailwindCSS via CDN for prototyping; prefer self-hosting in production -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <!-- Custom styles, theme overrides -->
+    <link rel="stylesheet" href="assets/css/modern.css" />
+    <script>
+      // Centralized Tailwind config injection - consistent theming for 2026 standards
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'primary': '#3B82F6',       /* Modern Blue */
+              'primary-dark': '#1E40AF',
+              'primary-light': '#DBEAFE',
+              'secondary': '#F59E0B',     /* Warm Amber */
+              'secondary-dark': '#B45309',
+              'secondary-light': '#FEF3C7',
+              'navy': '#0F172A',          /* Refined Navy */
+              'navy-light': '#1E293B',
+              'accent': '#8B5CF6',        /* Purple Accent */
+              'bg-light': '#F8FAFC',
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            },
+          }
+        }
+      };
+    </script>
+</head>
+<body class="bg-slate-50 font-inter min-h-screen text-base text-navy selection:bg-primary/20">
+    <!-- Navbar, consider extracting for reuse -->
+    <nav class="sticky top-0 z-50 glass border-b border-gray-100 px-8 py-4 flex items-center justify-between backdrop-blur-md bg-white/70">
+        <a href="student.html" class="flex items-center space-x-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
+            <div class="h-10 w-10 bg-navy rounded-xl flex items-center justify-center transition group-hover:scale-110 duration-300 shadow-xl shadow-navy/20">
+                <span class="text-primary font-black text-xl" aria-label="Dynashe Logo">D</span>
+            </div>
+            <span class="text-navy font-black text-xl tracking-tight uppercase">Dynashe</span>
+        </a>
+        <div class="flex items-center space-x-6">
+            <button 
+              id="darkModeToggle"
+              class="p-3 bg-white border border-gray-100 rounded-2xl hover:scale-110 transition shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              type="button"
+              aria-label="Toggle dark mode"
+            >
+                <!-- SVG icon for dark/light mode (optionally swap based on mode in JS) -->
+                <svg class="w-5 h-5 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M16.243 17.657l.707.707M7.657 6.343l.707.707M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+            </button>
+            <div class="relative">
+                <button id="profileDropdownBtn" class="flex items-center space-x-4 p-1.5 bg-gray-50 border border-gray-100 rounded-full hover:shadow-lg transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40" aria-label="Profile menu" type="button">
+                    <img src="https://i.pravatar.cc/100" class="h-10 w-10 rounded-full border-2 border-primary/20" alt="Profile avatar"/>
+                </button>
+                <!-- Example dropdown structure for scalability; hidden by default -->
+                <div id="profileDropdownMenu" class="hidden absolute right-0 mt-2 w-48 rounded-xl bg-white border border-gray-100 shadow-lg z-10">
+                  <!-- Dynamic content, populated by JS if needed -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-8 py-12 w-full">
+        <section id="courseDetailContent" class="animate-fade-in">
+          <!-- Course Details Skeleton Loader, replaced by dynamic JS rendering -->
+          <div class="skeleton h-96 w-full mb-12"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <div class="lg:col-span-2 space-y-8">
+              <div class="skeleton h-24 w-full"></div>
+              <div class="skeleton h-64 w-full"></div>
+            </div>
+            <div class="skeleton h-96 w-full"></div>
+          </div>
+        </section>
+    </main>
+
+    <!-- Bundle all required JS entrypoints here for scalability -->
+    <script type="module" src="./dist/course-detail.js"></script>
+    <!-- Consider: <script type="module" src="./dist/global.js"></script> for shared logic -->
+
+    <!-- Accessibility & best practices: aria, focus handling, clear id usage for JS -->
+    <script type="module" src="/src/course-detail.ts"></script>
+</body>
+</html>
