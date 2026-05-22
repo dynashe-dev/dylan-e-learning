@@ -1,4 +1,5 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from "vite";
+import { resolve } from "node:path";
 
 export default defineConfig({
   server: {
@@ -7,13 +8,25 @@ export default defineConfig({
     hot: true,
   },
   build: {
-    outDir: 'dist',
+    outDir: "dist",
     sourcemap: true,
-    target: 'ES2020',
+    target: "ES2020",
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, "index.html"),
+        student: resolve(__dirname, "student.html"),
+        login: resolve(__dirname, "login.html"),
+        register: resolve(__dirname, "register.html"),
+        assignments: resolve(__dirname, "assignments.html"),
+        courseDetail: resolve(__dirname, "course-detail.html"),
+        admin: resolve(__dirname, "admin.html"),
+        instructor: resolve(__dirname, "instructor.html"),
+      },
+    },
   },
   resolve: {
     alias: {
-      '@': '/src',
+      "@": resolve(__dirname, "src"),
     },
   },
-})
+});

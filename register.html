@@ -118,6 +118,17 @@
           </div>
         </div>
 
+        <!-- Terms & Conditions Checkbox -->
+        <label for="acceptTerms" class="flex items-center space-x-2 px-4 cursor-pointer">
+          <input
+            id="acceptTerms"
+            type="checkbox"
+            required
+            class="w-4 h-4 rounded border-white/20 bg-white/5 text-primary focus:ring-primary focus:ring-2 cursor-pointer"
+          />
+          <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">I agree to Terms & Conditions</span>
+        </label>
+
         <button
           type="submit"
           class="w-full py-5 bg-primary text-navy rounded-2xl font-black text-lg hover:bg-secondary transition-all duration-300 shadow-[0_0_30px_rgba(37,201,252,0.2)] hover:shadow-secondary/40 flex items-center justify-center space-x-2 mt-4"
@@ -146,7 +157,7 @@
     </div>
   </div>
 
-  <script type="module" src="/src/Register.ts"></script>
+  <script type="module" src="/src/Register.js"></script>
 
   <script>
     // Dark mode toggle functionality

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Assignments | Dynashe eLearning</title>
+    <!-- TailwindCSS via CDN for rapid prototyping; consider self-hosting in production for performance -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <!-- Custom styles, theme overrides -->
+    <!-- Tailwind Custom Config: 2026 Modern Design -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'primary': '#3B82F6',       /* Modern Blue */
+              'primary-dark': '#1E40AF',
+              'primary-light': '#DBEAFE',
+              'secondary': '#F59E0B',     /* Warm Amber */
+              'secondary-dark': '#B45309',
+              'secondary-light': '#FEF3C7',
+              'navy': '#0F172A',          /* Refined Navy */
+              'navy-light': '#1E293B',
+              'accent': '#8B5CF6',        /* Purple Accent */
+              'bg-light': '#F8FAFC',
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            },
+          }
+        }
+      }
+    </script>
+  <script type="module" crossorigin src="/assets/assignments-BMJ0q07a.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modern-n8TNMmYl.js">
+  <link rel="modulepreload" crossorigin href="/assets/uiComponents-D0iiPTzQ.js">
+  <link rel="modulepreload" crossorigin href="/assets/AssignmentService-Btilzwry.js">
+  <link rel="modulepreload" crossorigin href="/assets/CourseService-1vOBWdtE.js">
+  <link rel="stylesheet" crossorigin href="/assets/modern-C1ALesmd.css">
+</head>
+<body class="bg-slate-50 font-inter min-h-screen text-base text-navy selection:bg-primary/20">
+
+    <!-- Navbar (Consider abstracting as a partial if using templating/build tools) -->
+    <nav class="sticky top-0 z-50 glass border-b border-gray-100 px-8 py-4 flex items-center justify-between backdrop-blur-md bg-white/70">
+        <a href="student.html" class="flex items-center space-x-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
+            <div class="h-10 w-10 bg-navy rounded-xl flex items-center justify-center transition group-hover:scale-110 duration-300 shadow-xl shadow-navy/20">
+                <span class="text-primary font-black text-xl" aria-label="Dynashe Logo">D</span>
+            </div>
+            <span class="text-navy font-black text-xl tracking-tight uppercase">Dynashe</span>
+        </a>
+        <div class="flex items-center space-x-6">
+            <button 
+              id="darkModeToggle"
+              class="p-3 bg-white border border-gray-100 rounded-2xl hover:scale-110 transition shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              type="button"
+              aria-label="Toggle dark mode"
+            >
+                <!-- SVG icon for dark/light mode (optionally swap based on mode in JS) -->
+                <svg class="w-5 h-5 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M16.243 17.657l.707.707M7.657 6.343l.707.707M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-8 py-12 w-full">
+        <section class="flex flex-col md:flex-row md:items-center md:justify-between mb-12 gap-6">
+            <div>
+                <h1 class="text-4xl font-black text-navy uppercase tracking-tighter">My Assignments</h1>
+                <p class="text-gray-400 font-semibold uppercase text-xs tracking-[.2em] mt-2">Track and submit your work</p>
+            </div>
+            <!-- Expandable for future: filters, search, etc. -->
+            <div id="assignmentListControls" class="flex gap-3">
+                <!-- Placeholder for filtering/search controls in the future -->
+            </div>
+        </section>
+
+        <!-- Assignment List Container -->
+        <section id="assignmentContainer" class="grid grid-cols-1 md:grid-cols-2 gap-8 min-h-[12rem]" aria-live="polite" aria-busy="true">
+            <!-- 
+            Skeletons shown while loading, replaced via JS.
+            Keep each skeleton as a component for reusability.
+            -->
+            <div class="animate-pulse skeleton h-64 rounded-[2rem] w-full bg-slate-200"></div>
+            <div class="animate-pulse skeleton h-64 rounded-[2rem] w-full bg-slate-200"></div>
+        </section>
+    </main>
+
+    <!-- App entrypoint (ESM bundle) -->
+</body>
+</html>

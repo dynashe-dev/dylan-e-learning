@@ -1,6 +1,7 @@
 // Removed unused import that caused an error due to missing export in routes.js
 import { authService } from "./services/AuthService.js";
 import { courseService } from "./services/CourseService.js";
+import { studentLearningService } from "./services/StudentLearningService.js";
 import { Toast } from "./components/uiComponents.js";
 import type { Course, Enrollment, Module, Lesson } from "./interfaces.js";
 
@@ -107,7 +108,18 @@ class CourseDetailController {
           const lessonId = row.getAttribute("data-lesson-id");
           if (!lessonId || !this.enrollment) return;
           try {
+            const lessonTitle =
+              row.querySelector("span.font-black")?.textContent?.trim() || "Lesson";
             await courseService.updateProgress(this.enrollment.id, lessonId);
+            if (this.user && this.course) {
+              studentLearningService.saveResumePoint(
+                this.user.id,
+                this.course.id,
+                lessonId,
+                lessonTitle
+              );
+              studentLearningService.recordActivity(this.user.id);
+            }
             Toast.show("Lesson completed!", "success");
             setTimeout(() => window.location.reload(), 1000);
           } catch (err) {

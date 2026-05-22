@@ -68,6 +68,17 @@ export interface Submission {
   status: 'pending' | 'graded';
 }
 
+// Per-student learning analytics (local persistence)
+export interface StudentLearningProfile {
+  currentStreak: number;
+  longestStreak: number;
+  lastActiveDate: string;
+  lastCourseId?: string;
+  lastLessonId?: string;
+  lastLessonTitle?: string;
+  weeklyActivity: boolean[];
+}
+
 // App State
 export interface AppState {
   users: User[];

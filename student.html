@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -74,11 +76,11 @@
           <svg class="w-5 h-5 shrink-0 group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
           <span class="sidebar-text">Assignments</span>
         </a>
-        <a href="#" onclick="Toast.show('AI Tutor is coming soon!', 'info')" class="flex items-center space-x-4 px-4 py-3 rounded-2xl text-gray-400 font-bold hover:bg-white/5 hover:text-white transition-all group">
+        <a href="#" id="aiTutorNav" class="flex items-center space-x-4 px-4 py-3 rounded-2xl text-gray-400 font-bold hover:bg-white/5 hover:text-white transition-all group">
           <svg class="w-5 h-5 shrink-0 group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12a9 9 0 11-18 0 9 9 0 0118 0m3.879-7.364l.707.707M5.34 5.34l.707.707m5.619 5.619l.707.707M3 12a9 9 0 1118 0 9 9 0 01-18 0z"></path></svg>
           <span class="sidebar-text">AI Tutor</span>
         </a>
-        <a href="#" onclick="Toast.show('Settings will be available soon!', 'info')" class="flex items-center space-x-4 px-4 py-3 rounded-2xl text-gray-400 font-bold hover:bg-white/5 hover:text-white transition-all group">
+        <a href="#" id="settingsNav" class="flex items-center space-x-4 px-4 py-3 rounded-2xl text-gray-400 font-bold hover:bg-white/5 hover:text-white transition-all group">
           <svg class="w-5 h-5 shrink-0 group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
           <span class="sidebar-text">Settings</span>
         </a>
@@ -112,28 +114,17 @@
       <div class="flex items-center space-x-4 md:space-x-6">
         <!-- Notifications -->
         <div class="relative group">
-          <button class="relative p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-white/10 rounded-xl transition-colors">
+          <button type="button" class="relative p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-white/10 rounded-xl transition-colors" aria-label="Notifications">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
-            <span class="absolute top-1 right-1 h-2 w-2 bg-red-500 rounded-full animate-pulse"></span>
+            <span id="notificationBadge" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-red-500 text-white text-[10px] font-black rounded-full flex items-center justify-center hidden">0</span>
           </button>
-          <div class="dropdown-menu absolute right-0 mt-4 w-80 glass border border-white/20 rounded-2xl p-2 shadow-2xl z-50 hidden group-hover:block">
-            <div class="px-4 py-3 border-b border-white/10 mb-2">
+          <div class="dropdown-menu absolute right-0 mt-4 w-80 glass border border-white/20 rounded-2xl p-2 shadow-2xl z-50 hidden group-hover:block group-focus-within:block">
+            <div class="px-4 py-3 border-b border-white/10 mb-2 flex justify-between items-center">
               <p class="text-[10px] font-black text-primary uppercase tracking-widest">Notifications</p>
             </div>
-            <a href="#" class="flex items-start space-x-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors">
-              <div class="h-2 w-2 rounded-full bg-primary mt-2 shrink-0"></div>
-              <div class="flex-grow min-w-0">
-                <p class="text-sm font-bold text-navy dark:text-white">New assignment: JavaScript Basics</p>
-                <p class="text-xs text-gray-400">2 hours ago</p>
-              </div>
-            </a>
-            <a href="#" class="flex items-start space-x-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors opacity-60">
-              <div class="h-2 w-2 rounded-full bg-gray-400 mt-2 shrink-0"></div>
-              <div class="flex-grow min-w-0">
-                <p class="text-sm font-bold text-navy dark:text-white">Assignment graded: Python 101</p>
-                <p class="text-xs text-gray-400">1 day ago</p>
-              </div>
-            </a>
+            <div id="notificationsList" class="max-h-72 overflow-y-auto">
+              <p class="px-4 py-6 text-sm text-gray-400 text-center">Loading...</p>
+            </div>
           </div>
         </div>
         
@@ -180,43 +171,88 @@
 
     <!-- Content Area -->
     <main class="p-6 md:p-12 space-y-12 flex-grow bg-gradient-to-b from-transparent to-primary/5 dark:to-navy/20">
-      <!-- Welcome Card -->
+      <!-- Personalized Hero -->
       <section class="relative rounded-[2.5rem] bg-gradient-to-br from-navy to-accent overflow-hidden p-8 md:p-12 text-white">
         <div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-[120px]"></div>
         <div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary/5 rounded-full blur-[100px]"></div>
-        <div class="relative z-10 grid md:grid-cols-2 gap-8 items-center">
+        <div class="relative z-10 grid lg:grid-cols-2 gap-8 items-center">
           <div class="space-y-6">
-            <span class="inline-block px-4 py-1.5 bg-primary/20 text-primary text-[10px] font-black uppercase tracking-[0.2em] rounded-full border border-primary/30">Learning Progress</span>
+            <span class="inline-block px-4 py-1.5 bg-primary/20 text-primary text-[10px] font-black uppercase tracking-[0.2em] rounded-full border border-primary/30">Your Learning Hub</span>
             <div>
-              <h2 class="text-4xl md:text-5xl font-black leading-tight tracking-tight mb-4">Keep pushing the <span class="text-primary italic">boundaries.</span></h2>
-              <p class="text-gray-300 font-medium text-lg">Continue your journey where you left off. You're making excellent progress!</p>
+              <h2 id="heroGreeting" class="text-4xl md:text-5xl font-black leading-tight tracking-tight mb-4">Welcome back</h2>
+              <p id="heroSubtext" class="text-gray-300 font-medium text-lg">Loading your progress...</p>
             </div>
           </div>
-          <div class="bg-white/10 border border-white/20 rounded-[2rem] p-8 space-y-6 backdrop-blur-xl shadow-2xl hover:shadow-primary/20 transition-all duration-500 hover:-translate-y-1 group">
+          <div class="bg-white/10 border border-white/20 rounded-[2rem] p-8 space-y-6 backdrop-blur-xl shadow-2xl">
             <div class="flex items-center justify-between">
-              <span class="text-sm font-bold opacity-80 group-hover:text-primary transition-colors">Overall Completion</span>
-              <span class="text-3xl text-white font-black drop-shadow-[0_0_15px_rgba(59,130,246,0.5)]">68%</span>
+              <span class="text-sm font-bold opacity-80">Overall Completion</span>
+              <span id="overallProgress" class="text-3xl text-white font-black">0%</span>
             </div>
             <div class="h-4 w-full bg-white/10 rounded-full overflow-hidden border border-white/10">
-              <div class="h-full bg-gradient-to-r from-primary via-accent to-secondary w-[68%] rounded-full shadow-[0_0_20px_rgba(139,92,246,0.8)] transition-all duration-1000 relative overflow-hidden">
+              <div id="overallProgressBar" class="h-full bg-gradient-to-r from-primary via-accent to-secondary rounded-full transition-all duration-1000 relative overflow-hidden" style="width: 0%">
                  <div class="absolute inset-0 bg-white/20 w-1/2 -skew-x-12 translate-x-[-150%] animate-[shimmer_2s_infinite]"></div>
               </div>
             </div>
             <div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/10">
               <div class="space-y-1">
                 <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Courses</p>
-                <p class="text-2xl font-black">8/12</p>
+                <p id="statCourses" class="text-2xl font-black">0/0</p>
               </div>
               <div class="space-y-1">
                 <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Assignments</p>
-                <p class="text-2xl font-black">23/30</p>
+                <p id="statAssignments" class="text-2xl font-black">0/0</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Tab Controls & My Learning Courses -->
+      <!-- Resume Learning -->
+      <section id="resumeLearningSection" class="hidden"></section>
+
+      <!-- Streak, Weekly Progress, AI Tutor -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white/70 dark:bg-navy/30 border border-gray-100 dark:border-white/10 rounded-[2rem] p-6 md:p-8 shadow-lg">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-secondary to-primary flex items-center justify-center text-2xl shadow-lg shadow-secondary/30">🔥</div>
+            <div>
+              <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Learning Streak</p>
+              <p class="text-3xl font-black text-navy dark:text-white"><span id="streakCount">0</span> <span class="text-lg text-gray-400">days</span></p>
+            </div>
+          </div>
+          <p id="streakLongest" class="text-xs font-bold text-gray-400">Best: 0 days</p>
+        </div>
+        <div class="bg-white/70 dark:bg-navy/30 border border-gray-100 dark:border-white/10 rounded-[2rem] p-6 md:p-8 shadow-lg">
+          <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Weekly Activity</p>
+          <div id="weeklyProgress" class="flex justify-between gap-2"></div>
+        </div>
+        <button type="button" id="aiTutorQuickBtn" class="text-left bg-gradient-to-br from-primary/10 via-accent/10 to-secondary/10 border border-primary/20 rounded-[2rem] p-6 md:p-8 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all group">
+          <div class="flex items-center gap-4 mb-3">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-accent to-primary flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+            </div>
+            <div>
+              <p class="text-[10px] font-black text-primary uppercase tracking-widest">AI Tutor</p>
+              <p class="text-xl font-black text-navy dark:text-white">Get instant help</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Ask about courses, assignments, or study strategies.</p>
+        </button>
+      </section>
+
+      <!-- Assignments Due -->
+      <section class="space-y-6">
+        <div class="flex items-center justify-between flex-wrap gap-4">
+          <div>
+            <h3 class="text-2xl font-black text-navy dark:text-white tracking-tight uppercase">Assignments Due</h3>
+            <p class="text-gray-400 font-medium mt-1 uppercase text-[10px] tracking-widest">Stay ahead of upcoming deadlines</p>
+          </div>
+          <a href="assignments.html" class="text-sm font-black text-primary uppercase tracking-widest hover:underline">View all</a>
+        </div>
+        <div id="assignmentsPreview" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </section>
+
+      <!-- My Learning Courses -->
       <section class="space-y-8">
         <div class="flex items-center justify-between flex-wrap gap-4">
           <div>
@@ -279,6 +315,26 @@
   <!-- Sidebar Overlay (Mobile) -->
   <div id="sidebarOverlay" class="fixed inset-0 z-40 bg-navy/60 backdrop-blur-sm hidden lg:hidden"></div>
 
+  <!-- AI Tutor Modal -->
+  <div id="aiTutorModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-navy/60 backdrop-blur-sm" role="dialog" aria-labelledby="aiTutorTitle">
+    <div class="w-full max-w-lg bg-white dark:bg-navy rounded-[2rem] shadow-2xl border border-gray-100 dark:border-white/10 flex flex-col max-h-[85vh] overflow-hidden animate-fade-in">
+      <div class="flex items-center justify-between px-6 py-5 border-b border-gray-100 dark:border-white/10">
+        <div>
+          <p class="text-[10px] font-black text-primary uppercase tracking-widest">DYNASHE</p>
+          <h3 id="aiTutorTitle" class="text-xl font-black text-navy dark:text-white">AI Study Tutor</h3>
+        </div>
+        <button type="button" id="aiTutorClose" class="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/10 text-gray-500" aria-label="Close">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div id="aiTutorMessages" class="flex-grow overflow-y-auto p-6 space-y-4 min-h-[280px] max-h-[400px]"></div>
+      <div class="p-4 border-t border-gray-100 dark:border-white/10 flex gap-3">
+        <input id="aiTutorInput" type="text" placeholder="Ask anything about your learning..." class="flex-grow px-4 py-3 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 dark:text-white"/>
+        <button type="button" id="aiTutorSend" class="px-6 py-3 bg-primary text-navy font-black rounded-2xl hover:scale-105 transition-transform shrink-0">Send</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // --- Dark Mode Theme ---
     function initDarkMode() {
@@ -311,24 +367,7 @@
       });
     });
 
-    // --- Profile Dropdown ---
-    const profileBtn = document.getElementById('profileDropdownBtn');
-    const profileDropdown = document.getElementById('profileDropdown');
-
-    if (profileBtn) {
-      profileBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        profileDropdown.classList.toggle('hidden');
-      });
-
-      document.addEventListener('click', () => {
-        profileDropdown.classList.add('hidden');
-      });
-
-      profileDropdown.addEventListener('click', (e) => {
-        e.stopPropagation();
-      });
-    }
+    // Profile dropdown, logout & AI tutor handled by dashboard.ts
 
     // --- Dark Mode Toggle ---
     const darkModeBtn = document.getElementById('darkModeToggle');
@@ -338,19 +377,6 @@
         localStorage.setItem('darkMode', String(isDark));
       });
     }
-
-    // --- Logout Handlers ---
-    const logoutBtn = document.getElementById('logoutBtn');
-    const logoutBtnDropdown = document.getElementById('logoutBtnDropdown');
-
-    function handleLogout() {
-      // Here you would call authService.logout()
-      localStorage.clear();
-      window.location.href = '/login.html';
-    }
-
-    if (logoutBtn) logoutBtn.addEventListener('click', handleLogout);
-    if (logoutBtnDropdown) logoutBtnDropdown.addEventListener('click', handleLogout);
 
     // Set current year
     document.getElementById('currentYear').textContent = new Date().getFullYear();
